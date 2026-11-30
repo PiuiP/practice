@@ -131,10 +131,6 @@ public:
     }
     ~RentalOrder() { delete audio; delete subtitles; }
 
-    // копировать заказ нельзя: две копии удалили бы одни и те же объекты дважды
-    RentalOrder(const RentalOrder&) = delete;
-    RentalOrder& operator=(const RentalOrder&) = delete;
-
     // смена языка: звуковая дорожка и субтитры меняются вместе
     void setLanguage(IMediaFactory& factory) {
         delete audio; delete subtitles;
@@ -258,7 +254,6 @@ void testFactoryMethod() {
         if (p->getCells() > 4) ++superCount;
         delete p;
     }
-    std::cout << "Super pieces out of 1000: " << superCount << "\n";
     assert(superCount > 0 && superCount < 1000); // встречаются оба вида создателей
     std::cout << "Factory Method: all tests passed\n";
 }
